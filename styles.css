@@ -428,6 +428,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-ink); outl
   .hero-subtitle { grid-row: 2; font-size: 22px; line-height: 1.25; margin: 0; }
   .hero-lead { grid-row: 3; max-width: none; margin: 0; font-size: 16px; line-height: 1.5; }
   .hero .actions { grid-row: 4; gap: 10px; margin: 0; align-self: end; }
+  .hero .connected { grid-row: 5; margin: 4px 0 0; }
+  .hero .hero-lead-more { grid-row: 6; margin: 4px 0 0; }
   .hero .button { width: auto; min-width: 0; min-height: 44px; padding: 7px 12px; gap: 7px; font-size: 12px; }
   .hero-photo-frame, .hero-atmosphere { display: none; }
   .study-flow { margin: 24px 0; padding-top: 22px; }
@@ -543,18 +545,18 @@ h1, h2, h3 { text-wrap: balance; }
 .page-content { padding-top: calc(22 * var(--unit)); }
 .hero { padding-top: calc(6 * var(--unit)); }
 @media (max-width: 620px) {
-  .site-header { padding-block: 6px; }
+  .site-header { padding-block: 7.5px; flex-wrap: wrap; row-gap: 6px; }
   .brand { min-height: 40px; }
   .brand-symbol { width: 40px; height: 27px; }
   .brand-name { margin-left: 3px; font-size: 23px; transform: translateY(1px); }
-  .nav-link { font-size: 13px; padding: .4em .9em; }
-  .site-header { padding-block: 7.5px; }
+  .main-nav { max-width: 100%; }
+  .nav-link { font-size: 13px; padding: .38em .75em; white-space: nowrap; }
   .page-content { padding-top: 18px; }
 }
 @media (max-width: 410px) {
-  .brand-symbol { width: 36px; height: 24.3px; }
-  .brand-name { margin-left: 2px; font-size: 21px; }
-  .nav-link { font-size: 12px; }
+  .brand-symbol { width: 34px; height: 23px; }
+  .brand-name { margin-left: 2px; font-size: 19px; }
+  .nav-link { font-size: 12px; padding: .34em .62em; }
 }
 /* Buttons: a clearer gold primary on sepia with a defined edge, and a resting shadow on both. */
 .button { box-shadow: 0 1px 2px rgb(74 69 61 / .16), 0 4px 10px -4px rgb(74 69 61 / .28); }
