@@ -59,7 +59,7 @@
     // A second fade, from the lower right toward the upper left.
     photoWindow.style.maskImage += ', linear-gradient(293deg, #000 31%, rgb(0 0 0 / .55) 66%, transparent 100%)';
     // The hero clips the photo's right side; round and soften that cut instead of leaving a hard edge.
-    const clipRight = hero.getBoundingClientRect().right - photoWindow.getBoundingClientRect().left;
+    const clipRight = hero ? hero.getBoundingClientRect().right - photoWindow.getBoundingClientRect().left : 0;
     if (clipRight > 0 && clipRight < width) {
       const r = Math.min(12, height * .06);
       const edge = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><filter id="s"><feGaussianBlur stdDeviation="1.1"/></filter><rect x="${-2 * r}" y="0" width="${(clipRight + 2 * r - 1).toFixed(3)}" height="${height}" rx="${r.toFixed(3)}" fill="white" filter="url(#s)"/></svg>`;
@@ -109,9 +109,9 @@
 
   if ('ResizeObserver' in window) {
     const heroResize = new ResizeObserver(layoutHero);
-    heroResize.observe(photoWindow);
-    heroResize.observe(document.body);
-    heroResize.observe(heroCopy);
+    if (photoWindow) heroResize.observe(photoWindow);
+    if (document.body) heroResize.observe(document.body);
+    if (heroCopy) heroResize.observe(heroCopy);
   } else {
     window.addEventListener('resize', layoutHero);
   }
